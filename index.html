@@ -1,0 +1,359 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WeatherScope | Blush Weather</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="background-decoration decoration-one"></div>
+    <div class="background-decoration decoration-two"></div>
+
+    <header class="navbar">
+
+        <a href="#" class="logo">
+            <span class="logo-icon">☁</span>
+            <span>Weather<span class="logo-pink">Scope</span></span>
+        </a>
+
+        <div class="nav-actions">
+
+            <button id="themeBtn" class="icon-button" title="Change theme">
+                🌙
+            </button>
+
+            <button id="unitBtn" class="unit-button">
+                °C
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <main class="container">
+
+        <section class="welcome-section">
+
+            <div class="welcome-text">
+
+                <p class="small-heading">
+                    YOUR DAILY DOSE OF SUNSHINE
+                </p>
+
+                <h1>
+                    Hello, weather lover
+                    <span>♡</span>
+                </h1>
+
+                <p class="welcome-description">
+                    A little forecast to make your day brighter.
+                </p>
+
+            </div>
+
+            <div class="welcome-decoration">
+                🌸
+            </div>
+
+        </section>
+
+
+        <!-- SEARCH -->
+
+        <section class="search-section">
+
+            <form id="weatherForm">
+
+                <span class="search-symbol">⌕</span>
+
+                <input
+                    type="text"
+                    id="cityInput"
+                    placeholder="Search your favourite city..."
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit" id="searchBtn">
+                    Find weather
+                </button>
+
+            </form>
+
+            <div class="search-options">
+
+                <button id="locationBtn" class="location-button">
+                    📍 Use my location
+                </button>
+
+                <p id="message">
+                    Try searching for Warangal, Hyderabad or London.
+                </p>
+
+            </div>
+
+            <div class="recent-wrapper">
+
+                <span class="recent-label">RECENT SEARCHES</span>
+
+                <div id="recentCities" class="recent-cities"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CURRENT WEATHER -->
+
+        <section id="currentCard" class="current-card hidden">
+
+            <div class="current-top">
+
+                <div>
+
+                    <p class="small-heading">
+                        CURRENT WEATHER
+                    </p>
+
+                    <h2 id="cityName">Your City</h2>
+
+                    <p id="countryName">Your location</p>
+
+                    <p id="dateText" class="date-text"></p>
+
+                </div>
+
+                <button
+                    id="favoriteBtn"
+                    class="favorite-button"
+                    title="Add to favourites"
+                >
+                    ♡
+                </button>
+
+            </div>
+
+
+            <div class="current-weather">
+
+                <div class="weather-visual">
+
+                    <div id="weatherIcon" class="weather-icon">
+                        🌤️
+                    </div>
+
+                    <p id="condition">
+                        Partly cloudy
+                    </p>
+
+                </div>
+
+                <div class="temperature-box">
+
+                    <h1 id="temperature">--°</h1>
+
+                    <p id="feelsLike">
+                        Feels like --°
+                    </p>
+
+                    <p id="weatherAdvice" class="weather-advice">
+                        Have a lovely day!
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- WEATHER DETAILS -->
+
+            <div class="details-grid">
+
+                <div class="detail-card">
+
+                    <div class="detail-icon">💧</div>
+
+                    <p>Humidity</p>
+
+                    <h3 id="humidity">--%</h3>
+
+                </div>
+
+
+                <div class="detail-card">
+
+                    <div class="detail-icon">💨</div>
+
+                    <p>Wind speed</p>
+
+                    <h3 id="wind">-- km/h</h3>
+
+                </div>
+
+
+                <div class="detail-card">
+
+                    <div class="detail-icon">🌧️</div>
+
+                    <p>Rain chance</p>
+
+                    <h3 id="rainChance">--%</h3>
+
+                </div>
+
+
+                <div class="detail-card">
+
+                    <div class="detail-icon">☁️</div>
+
+                    <p>Cloud cover</p>
+
+                    <h3 id="cloudCover">--%</h3>
+
+                </div>
+
+
+                <div class="detail-card">
+
+                    <div class="detail-icon">☀️</div>
+
+                    <p>UV index</p>
+
+                    <h3 id="uvIndex">--</h3>
+
+                </div>
+
+
+                <div class="detail-card">
+
+                    <div class="detail-icon">🌡️</div>
+
+                    <p>Pressure</p>
+
+                    <h3 id="pressure">-- hPa</h3>
+
+                </div>
+
+            </div>
+
+
+            <!-- SUNRISE AND SUNSET -->
+
+            <div class="sun-section">
+
+                <div class="sun-item">
+
+                    <span>🌅</span>
+
+                    <div>
+                        <p>Sunrise</p>
+                        <h3 id="sunrise">--:--</h3>
+                    </div>
+
+                </div>
+
+
+                <div class="sun-divider"></div>
+
+
+                <div class="sun-item">
+
+                    <span>🌇</span>
+
+                    <div>
+                        <p>Sunset</p>
+                        <h3 id="sunset">--:--</h3>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- HOURLY FORECAST -->
+
+        <section id="hourlySection" class="forecast-section hidden">
+
+            <div class="section-title">
+
+                <div>
+                    <p class="small-heading">TODAY'S LITTLE JOURNEY</p>
+                    <h2>Hourly forecast</h2>
+                </div>
+
+                <span class="section-decoration">☁️</span>
+
+            </div>
+
+            <div id="hourlyForecast" class="hourly-grid"></div>
+
+        </section>
+
+
+        <!-- WEEKLY FORECAST -->
+
+        <section id="dailySection" class="forecast-section hidden">
+
+            <div class="section-title">
+
+                <div>
+                    <p class="small-heading">AHEAD OF THE WEEK</p>
+                    <h2>7-day forecast</h2>
+                </div>
+
+                <span class="section-decoration">🌷</span>
+
+            </div>
+
+            <div id="dailyForecast" class="daily-list"></div>
+
+        </section>
+
+
+        <!-- FAVORITE CITY -->
+
+        <section id="favoriteSection" class="favorite-section hidden">
+
+            <div class="favorite-heading">
+                <span>💗</span>
+                <div>
+                    <p class="small-heading">YOUR SPECIAL PLACE</p>
+                    <h2>Favourite city</h2>
+                </div>
+            </div>
+
+            <div id="favoriteCityDisplay"></div>
+
+        </section>
+
+
+        <footer>
+
+            <div class="footer-heart">♡</div>
+
+            <p>
+                Made with love, a little pink and lots of JavaScript.
+            </p>
+
+            <p class="footer-credit">
+                Weather data powered by Open-Meteo
+            </p>
+
+        </footer>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
